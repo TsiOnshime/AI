@@ -1,2 +1,4 @@
-closest_sentence = find_closest(query, sentences)
-    # print(closest_sentence)
+   # vectorstore.add_documents(chunks)
+    
+    # all_docs = vectorstore.get()
+    
