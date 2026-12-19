@@ -1,4 +1,2 @@
-   # vectorstore.add_documents(chunks)
-    
-    # all_docs = vectorstore.get()
-    
+response = self.llm.invoke("hello")
+        # print(response.content)
