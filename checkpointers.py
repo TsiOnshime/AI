@@ -5,6 +5,7 @@ from langchain.agents import create_agent
 from langgraph.checkpoint.postgres import PostgresSaver
 import os
 import uuid
+from langchain.agents.middleware import SummarizationMiddleware
 
 
 dotenv.load_dotenv()
@@ -20,11 +21,17 @@ class Agent:
             model=self.llm,
             tools=[],
             system_prompt="Give short answers",
-            checkpointer=checkpointer
+            checkpointer=checkpointer,
+            middleware=[SummarizationMiddleware(
+                model=self.llm,
+                trigger=("tokens", 500),
+                keep=("messages", 5)
+            )]
+            
         )
         
     def chat_loop(self):
-        active_session = 'session_1'
+        active_session = 'session_3'
         while True:
             user_input = input(f'{active_session} Ask something (type "q" to terminate or type "ch"): ').strip()
             
